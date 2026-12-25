@@ -146,7 +146,11 @@ table{font-size:calc(var(--u)*0.9063)}
 :where(.n640) .stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.map .mv{transition:none}}
 td{overflow-wrap:break-word}
-#dlg .btn{display:block;width:fit-content;margin:0 min(22px,4vw) 20px auto;position:sticky;bottom:14px;box-shadow:0 0 0 1px var(--deep2),0 2px 14px #000a}
+#dlg[open]{display:flex;flex-direction:column;overflow:hidden}
+#dcard{overflow:auto;min-height:0;border-bottom:1px solid var(--line);overscroll-behavior:contain}
+#dlg .btn{flex:none;align-self:flex-end;margin:12px min(22px,4vw) 14px}
+@media(max-height:300px){#dlg .btn{margin-block:4px 5px;min-height:0;padding-block:3px}}
+@media screen{:where(.h300) #dlg .btn{margin-block:4px 5px;min-height:0;padding-block:3px}}
 .ext{background:var(--deep2);border-radius:8px;padding:12px 16px}
 .ext figcaption{margin:0}
 .ext .go{display:block;margin-top:4px}
@@ -320,9 +324,12 @@ html:where(.n940).mo{overflow:hidden}
 .qk{grid-template-columns:minmax(0,1fr)}
 .toc .tg,.nx a,.qk a{padding:6px min(16px,4vw)}
 .pn a{padding:10px min(16px,4vw) 12px}
-.bk{left:auto;right:12px;transform:none}
+.bk{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:0 0 0 1px var(--bg);padding:0 var(--s) min(env(safe-area-inset-bottom),3vh)}
+.bk button:first-child{flex:1;text-align:start}
+:root:has(.bk:not([hidden])) body{padding-bottom:calc(var(--u)*2.4)}
 .bk .bl{display:none}
-.bk .bs{display:inline}}
+.bk .bs{display:inline}
+.site .mp{max-height:calc(100vh - var(--bar,55px));max-height:calc(100dvh - var(--bar,55px))}}
 @media screen{:where(.n300) .site .r1{flex-wrap:wrap;padding-block:min(5px,1.4vmin)}
 :where(.n300) .site a,:where(.n300) .site summary{white-space:normal}
 :where(.n300) .toc .tg{padding-inline:min(14px,3vw);gap:min(12px,3vw)}
@@ -333,21 +340,30 @@ html:where(.n940).mo{overflow:hidden}
 :where(.n300) .qk{grid-template-columns:minmax(0,1fr)}
 :where(.n300) .toc .tg,:where(.n300) .nx a,:where(.n300) .qk a{padding:6px min(16px,4vw)}
 :where(.n300) .pn a{padding:10px min(16px,4vw) 12px}
-:where(.n300) .bk{left:auto;right:12px;transform:none}
+:where(.n300) .bk{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:0 0 0 1px var(--bg);padding:0 var(--s) min(env(safe-area-inset-bottom),3vh)}
+:where(.n300) .bk button:first-child{flex:1;text-align:start}
+:where(.n300):root:has(.bk:not([hidden])) body{padding-bottom:calc(var(--u)*2.4)}
 :where(.n300) .bk .bl{display:none}
-:where(.n300) .bk .bs{display:inline}}
+:where(.n300) .bk .bs{display:inline}
+:where(.n300) .site .mp{max-height:calc(100vh - var(--bar,55px));max-height:calc(100dvh - var(--bar,55px))}}
 @media(max-height:300px){html:not(.js) .site{position:relative}
 .mo .site .ls{display:none}
 [data-l=both] .site :is(.r1>a,summary) .e{display:none}
-.bk{left:auto;right:12px;bottom:max(8px,env(safe-area-inset-bottom));transform:none}
+.bk{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:0 0 0 1px var(--bg);padding:0 var(--s) min(env(safe-area-inset-bottom),3vh)}
+.bk button:first-child{flex:1;text-align:start}
+:root:has(.bk:not([hidden])) body{padding-bottom:calc(var(--u)*2.4)}
 .bk .bl{display:none}
-.bk .bs{display:inline}}
+.bk .bs{display:inline}
+.site .mp{max-height:calc(100vh - var(--bar,55px));max-height:calc(100dvh - var(--bar,55px))}}
 @media screen{html:where(.h300):not(.js) .site{position:relative}
 :where(.h300) .mo .site .ls{display:none}
 :where(.h300)[data-l=both] .site :is(.r1>a,summary) .e{display:none}
-:where(.h300) .bk{left:auto;right:12px;bottom:max(8px,env(safe-area-inset-bottom));transform:none}
+:where(.h300) .bk{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:0 0 0 1px var(--bg);padding:0 var(--s) min(env(safe-area-inset-bottom),3vh)}
+:where(.h300) .bk button:first-child{flex:1;text-align:start}
+:where(.h300):root:has(.bk:not([hidden])) body{padding-bottom:calc(var(--u)*2.4)}
 :where(.h300) .bk .bl{display:none}
-:where(.h300) .bk .bs{display:inline}}
+:where(.h300) .bk .bs{display:inline}
+:where(.h300) .site .mp{max-height:calc(100vh - var(--bar,55px));max-height:calc(100dvh - var(--bar,55px))}}
 .hd .site{transition:transform .2s}
 .hd.dn .site{transform:translateY(-102%)}
 @media(prefers-reduced-motion:reduce){.hd .site{transition:none}}
@@ -355,7 +371,7 @@ html:where(.n940).mo{overflow:hidden}
 .fi{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 16px;font-size:calc(var(--u)*1)}
 .fi label{font-weight:700}
 input:placeholder-shown{text-overflow:ellipsis}
-.fi input{flex:0 1 300px;min-width:0;min-height:46px;padding:8px 14px;font:inherit;font-size:max(16px,var(--u));color:var(--ink);background:var(--card,var(--bg));border:1.5px solid var(--mut,var(--dim));border-radius:6px}
+.fi input{flex:0 1 300px;min-width:0;min-height:46px;padding:8px 14px;font:inherit;font-size:max(16px,var(--u));color:var(--ink);background:var(--card,var(--bg));border:max(1.5px,.05em) solid var(--mut,var(--dim));border-radius:6px}
 .fi .al{padding:10px 0}
 .fi .fn{flex-basis:100%;margin:0;font-size:calc(var(--u)*0.9375)}
 .fi .fn:empty,.fi ul:empty,.fi [hidden]{display:none!important}
@@ -394,6 +410,7 @@ input:placeholder-shown{text-overflow:ellipsis}
 .hint{color:#d7e6dd}
 .fi .al{color:#fff}
 .fi .fn{color:#fdebb9}
+.find input,.find select{border:max(1.5px,.05em) solid var(--dim)}
 .find label{flex-basis:100%;font-weight:700;margin-bottom:-6px}
 .find input::placeholder{color:var(--dim);opacity:1}
 .clr{min-height:46px;padding:0 20px;border:1.5px solid var(--link);border-radius:10px;background:none;color:var(--link);font-weight:600;cursor:pointer}
@@ -434,7 +451,6 @@ h1,h2,h3{text-wrap:wrap}}
 .line li{padding-inline:min(14px,3vw)}
 .tag{white-space:normal}
 .find input,.find select{flex-basis:100%;padding-inline:min(14px,3vw)}
-#dlg .btn{margin-inline:auto min(22px,4vw)}
 .play p{flex-basis:100%}}
 @media screen{:where(.n300) .card{padding:16px min(22px,4vw)}
 :where(.n300) .pdf{padding:16px min(20px,4vw)}
@@ -447,16 +463,17 @@ h1,h2,h3{text-wrap:wrap}}
 :where(.n300) .line li{padding-inline:min(14px,3vw)}
 :where(.n300) .tag{white-space:normal}
 :where(.n300) .find input,:where(.n300) .find select{flex-basis:100%;padding-inline:min(14px,3vw)}
-:where(.n300) #dlg .btn{margin-inline:auto min(22px,4vw)}
 :where(.n300) .play p{flex-basis:100%}}
 @media(max-height:300px){body{line-height:1.5}}
 @media screen{:where(.h300) body{line-height:1.5}}</style></head><body id="top"><p class="fz" aria-hidden="true">The quick brown fox jumps over the lazy dog</p><script>{const H=document.documentElement,p=document.querySelector('.fz'),c=document.createElement('canvas').getContext('2d');c.font='16px Arial,Roboto,sans-serif';
 const m=c.measureText(p.textContent).width,big=()=>p.getBoundingClientRect().width/m;let k=1;
+// some browsers enlarge only passages that fill several lines, not a line such as the one above: so a word of a real passage is measured as well, at 16px
+const long=()=>{for(const e of document.querySelectorAll('p,li')){const n=[...e.childNodes].find(x=>x.nodeType==3&&x.data.trim().length>40);if(!n||e==p||!e.offsetParent)continue;const w=n.data.match(/[p{sc=Han}]{3}|[A-Za-z]{3,9}(?=[ ,.])/u);if(!w)continue;const r=new Range,s=getComputedStyle(e);r.setStart(n,w.index);r.setEnd(n,w.index+w[0].length);c.font=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;e.style.fontSize='16px';const q=r.getClientRects(),x=q.length==1?q[0].width/c.measureText(w[0]).width:0;e.style.fontSize='';if(x)return x}return 1};
 // self.wide: the width of the screen in letters of the usual size, for the parts of the page that ask how wide it is
 self.wide=()=>H.clientWidth/k;const put=(n,x)=>H.style.setProperty(n,x),set=()=>{/* 100vh is the screen without the browser's own bars, so the text keeps its size when they slide away */const W=H.clientWidth,T=p.offsetHeight||H.clientHeight;put('--w',W/100+'px');put('--v',Math.min(W,T)/100+'px');
 // letters that are meant to be 16px show the browser's own enlargement; then the size that the text really has
-p.style.fontSize='16px';const f=big();p.style.fontSize='';put('--f',f>1.06?f.toFixed(3):1);k=big();if(k<1.12)k=1;const w=W/k,h=T/k;for(const x of [980,940,860,640,480,350,300,200])H.classList.toggle('n'+x,k>1&&w<=x);for(const x of [300])H.classList.toggle('h'+x,k>1&&h<=x)};
-set();addEventListener('resize',set);addEventListener('pageshow',set);document.addEventListener('visibilitychange',()=>document.hidden||set());if(self.ResizeObserver){/* Safari on an iPhone zooms the page without a resize event */const now=()=>[H.clientWidth,p.offsetWidth,p.offsetHeight].join();let was=now();const o=new ResizeObserver(()=>{if(now()!=was){set();was=now()}});o.observe(p);o.observe(H)}}</script><nav class="site" aria-label="Site"><div class="r1"><a class="hm" href="/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 9.6 10 3l7.5 6.6M4.8 8.2V17h3.9v-4.6h2.6V17h3.9V8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Home</span></a><div class="pgs"><a href="/mcdermott-ryan/" aria-current="page"><span>The McDermotts</span></a><a href="/khoo/"><span>Khoo Kia-Yu</span></a><a href="/khoo/family-tree/"><span>Khoo family tree</span></a></div><details class="mn"><summary><span class="op"><svg viewBox="0 0 18 14" width="16" height="13" aria-hidden="true"><path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Menu</span></span><span class="cl"><svg viewBox="0 0 14 14" width="16" height="13" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Close</span></span></summary><div class="mp"><div><p>Pages</p><div class="cp"><a href="/mcdermott-ryan/" aria-current="page"><span>The McDermotts</span></a><a href="/khoo/"><span>Khoo Kia-Yu</span></a><a href="/khoo/family-tree/"><span>Khoo family tree</span></a></div><p>On this page</p><div class="cp sc"><a href="#book"><span>The book (PDF)</span></a><a href="#tree"><span>Family tree</span></a><a href="#timeline"><span>Timeline</span></a><a href="#map"><span>Map</span></a><a href="#story"><span>The story</span></a><a href="#how-sure-is-each-step"><span>How sure</span></a><a href="#what-is-still-missing"><span>Still missing</span></a><a href="#records"><span>Records</span></a><a href="#people"><span>Everyone</span></a></div></div><div class="cs"><p>Chapters</p><a href="#names-and-words-to-know">Names and words to know</a><a href="#matt-and-mary-at-lambpark">Matt and Mary at Lambpark</a><a href="#lackaghbeg-the-kearneys-and-the-name-lambpark">Lackaghbeg, the Kearneys and the name Lambpark</a><a href="#paddy-mcdermott-and-annie-finnegan-in-dublin">Paddy McDermott and Annie Finnegan in Dublin</a><a href="#thomas-bernard-mcdermott-and-catherine-oneill">Thomas Bernard McDermott and Catherine O’Neill</a><a href="#the-mcdermotts-of-carrareagh">The McDermotts of Carrareagh</a><a href="#the-mcdermotts-of-ballinlough">The McDermotts of Ballinlough</a><a href="#the-mcdonnells-of-roscommon">The McDonnells of Roscommon</a><a href="#the-finnegans-and-bennetts-of-ballybit">The Finnegans and Bennetts of Ballybit</a><a href="#the-ryans-and-hessions-of-claregalway">The Ryans and Hessions of Claregalway</a><a href="#the-farrells-of-seefin-and-the-keanes-of-roo">The Farrells of Seefin and the Keanes of Roo</a><a href="#where-the-places-are">Where the places are</a><a href="#how-sure-is-each-step">How sure is each step</a><a href="#corrections-to-the-family-tree">Corrections to the family tree</a><a href="#what-is-still-missing">What is still missing</a><a href="#how-this-was-researched-and-checked">How this was researched and checked</a></div></div></details></div><div class="r2"><a href="#book"><span>The book (PDF)</span></a><a href="#tree"><span>Family tree</span></a><a href="#timeline"><span>Timeline</span></a><a href="#map"><span>Map</span></a><a href="#story"><span>The story</span></a><a href="#how-sure-is-each-step"><span>How sure</span></a><a href="#what-is-still-missing"><span>Still missing</span></a><a href="#records"><span>Records</span></a><a href="#people"><span>Everyone</span></a></div></nav>
+p.style.fontSize='16px';let f=big(),g=1;p.style.fontSize='';if(f<1.06){g=long();f=g=g>1.12?g:1}put('--f',f>1.06?f.toFixed(3):1);k=big()*g;if(k<1.12)k=1;const w=W/k,h=T/k;for(const x of [980,940,860,640,480,350,300,200])H.classList.toggle('n'+x,k>1&&w<=x);for(const x of [300])H.classList.toggle('h'+x,k>1&&h<=x)};
+set();for(const x of ['resize','pageshow','DOMContentLoaded'])addEventListener(x,set);document.addEventListener('visibilitychange',()=>document.hidden||set());if(self.ResizeObserver){/* Safari on an iPhone zooms the page without a resize event */const now=()=>[H.clientWidth,p.offsetWidth,p.offsetHeight].join();let was=now();const o=new ResizeObserver(()=>{if(now()!=was){set();was=now()}});o.observe(p);o.observe(H)}}</script><nav class="site" aria-label="Site"><div class="r1"><a class="hm" href="/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 9.6 10 3l7.5 6.6M4.8 8.2V17h3.9v-4.6h2.6V17h3.9V8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Home</span></a><div class="pgs"><a href="/mcdermott-ryan/" aria-current="page"><span>The McDermotts</span></a><a href="/khoo/"><span>Khoo Kia-Yu</span></a><a href="/khoo/family-tree/"><span>Khoo family tree</span></a></div><details class="mn"><summary><span class="op"><svg viewBox="0 0 18 14" width="16" height="13" aria-hidden="true"><path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Menu</span></span><span class="cl"><svg viewBox="0 0 14 14" width="16" height="13" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Close</span></span></summary><div class="mp"><div><p>Pages</p><div class="cp"><a href="/mcdermott-ryan/" aria-current="page"><span>The McDermotts</span></a><a href="/khoo/"><span>Khoo Kia-Yu</span></a><a href="/khoo/family-tree/"><span>Khoo family tree</span></a></div><p>On this page</p><div class="cp sc"><a href="#book"><span>The book (PDF)</span></a><a href="#tree"><span>Family tree</span></a><a href="#timeline"><span>Timeline</span></a><a href="#map"><span>Map</span></a><a href="#story"><span>The story</span></a><a href="#how-sure-is-each-step"><span>How sure</span></a><a href="#what-is-still-missing"><span>Still missing</span></a><a href="#records"><span>Records</span></a><a href="#people"><span>Everyone</span></a></div></div><div class="cs"><p>Chapters</p><a href="#names-and-words-to-know">Names and words to know</a><a href="#matt-and-mary-at-lambpark">Matt and Mary at Lambpark</a><a href="#lackaghbeg-the-kearneys-and-the-name-lambpark">Lackaghbeg, the Kearneys and the name Lambpark</a><a href="#paddy-mcdermott-and-annie-finnegan-in-dublin">Paddy McDermott and Annie Finnegan in Dublin</a><a href="#thomas-bernard-mcdermott-and-catherine-oneill">Thomas Bernard McDermott and Catherine O’Neill</a><a href="#the-mcdermotts-of-carrareagh">The McDermotts of Carrareagh</a><a href="#the-mcdermotts-of-ballinlough">The McDermotts of Ballinlough</a><a href="#the-mcdonnells-of-roscommon">The McDonnells of Roscommon</a><a href="#the-finnegans-and-bennetts-of-ballybit">The Finnegans and Bennetts of Ballybit</a><a href="#the-ryans-and-hessions-of-claregalway">The Ryans and Hessions of Claregalway</a><a href="#the-farrells-of-seefin-and-the-keanes-of-roo">The Farrells of Seefin and the Keanes of Roo</a><a href="#where-the-places-are">Where the places are</a><a href="#how-sure-is-each-step">How sure is each step</a><a href="#corrections-to-the-family-tree">Corrections to the family tree</a><a href="#what-is-still-missing">What is still missing</a><a href="#how-this-was-researched-and-checked">How this was researched and checked</a></div></div></details></div><div class="r2"><a href="#book"><span>The book (PDF)</span></a><a href="#tree"><span>Family tree</span></a><a href="#timeline"><span>Timeline</span></a><a href="#map"><span>Map</span></a><a href="#story"><span>The story</span></a><a href="#how-sure-is-each-step"><span>How sure</span></a><a href="#what-is-still-missing"><span>Still missing</span></a><a href="#records"><span>Records</span></a><a href="#people"><span>Everyone</span></a></div></nav>
 <header class="hero band"><div class="in"><h1>The McDermotts of Lambpark</h1>
 <p>Matt McDermott and Mary Ryan farmed at Lambpark in <a href="https://www.townlands.ie/en/galway/clare/lackagh/lackaghbeg/lackagh-beg/">Lackaghbeg</a>, County Galway. The farm had been the home of Matt’s aunt Delia Kearney, a schoolteacher and the sister of his father Paddy, a Dublin bookmaker whose family came from <a href="https://www.townlands.ie/en/galway/dunmore/tuam/carrowrevagh/carrowrevagh-more/">Carrareagh</a>, near <a href="https://en.wikipedia.org/wiki/Dunmore,_County_Galway">Dunmore</a> in north Galway. Matt’s mother came from a Carlow farm. Mary came from two Galway farming families, the Ryans of <a href="https://en.wikipedia.org/wiki/Claregalway">Claregalway</a> and the Farrells of <a href="https://www.townlands.ie/en/galway/dunkellin/killogilleen/killogilleen/seefin/">Seefin</a>.</p>
 <div class="qk"><a href="#story">Read the story</a><a href="#tree">Family tree</a><a href="#book">The book (PDF)</a><a href="#records">Records</a></div><section class="pdf" id="book" aria-labelledby="book-h"><div><h2 id="book-h">The illustrated book</h2>
@@ -2613,7 +2630,7 @@ const fan=$('.fan');pick('paddy');
 const one=()=>{const k=(location.hash.match(/^#p-(\w+)$/)||[])[1];return P[k]?k:''},go=i=>{if(one()!==i)history.pushState({p:i},'','#p-'+i);pick(i);const h=$('#card h3');h.tabIndex=-1;h.focus({preventScroll:true});if(wide()<=980)$('#card').scrollIntoView()};
 fan.addEventListener('click',v=>{const g=v.target.closest('.p');if(g)go(g.dataset.id)});
 fan.addEventListener('keydown',v=>{const g=v.target.closest('.p');if(g&&(v.key==='Enter'||v.key===' ')){v.preventDefault();go(g.dataset.id)}});
-const open=i=>{$('#dcard').innerHTML=card(i);over(i);if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;const h=$('#dcard h3');h.tabIndex=-1;h.focus()},over=d=>{const s=history.state||{};s.d?history.replaceState({...s,d},''):history.pushState({...s,d},'')},shut=()=>$$('dialog[open]').forEach(x=>x.close());
+const open=i=>{$('#dcard').innerHTML=card(i);over(i);if(!$('#dlg').open)$('#dlg').showModal();$('#dcard').scrollTop=0;const h=$('#dcard h3');h.tabIndex=-1;h.focus()},over=d=>{const s=history.state||{};s.d?history.replaceState({...s,d},''):history.pushState({...s,d},'')},shut=()=>$$('dialog[open]').forEach(x=>x.close());
 for(const x of $$('dialog'))x.addEventListener('close',()=>{if(history.state&&history.state.d)history.back()});
 addEventListener('popstate',()=>{const s=history.state||{},k=one()||s.p;if(!s.d)shut();if(P[k])pick(k);if(P[s.d])open(s.d)});
 document.addEventListener('click',v=>{const g=v.target.closest('[data-go]');if(g){const i=g.dataset.go;if(g.closest('#card,.fi'))go(i);else open(i)}
@@ -2637,7 +2654,7 @@ $('#playb').addEventListener('click',()=>{clearTimeout(t);if($('#playb').textCon
 const S=D.querySelector('.site'),R=D.documentElement;R.classList.add('js');let hb=0,sy=scrollY;
 // how high the bar is now; on a low screen it leaves while the reader goes on, and comes back when the reader goes back
 const bar=()=>{hb=S.offsetHeight;R.style.setProperty('--bar',hb+'px');R.classList.toggle('hd',hb>R.clientHeight*.17)};bar();addEventListener('resize',bar);if(self.ResizeObserver)new ResizeObserver(bar).observe(S);
-addEventListener('scroll',()=>{const y=scrollY,d=y-sy;if(Math.abs(d)<6)return;sy=y;R.classList.toggle('dn',d>0&&y>hb&&!m.open)},{passive:true});S.addEventListener('focusin',()=>R.classList.remove('dn'));
+addEventListener('scroll',()=>{const y=scrollY,d=y-sy;if(y<=hb){sy=y;R.classList.remove('dn');return}if(d<6&&d>-24||y+innerHeight>R.scrollHeight-2)return;sy=y;R.classList.toggle('dn',d>0&&!m.open)},{passive:true});S.addEventListener('focusin',()=>R.classList.remove('dn'));
 m.addEventListener('toggle',()=>{R.classList.toggle('mo',m.open);if(m.open)R.classList.remove('dn')});
 // the menu closes when the window grows past it, and when the keyboard leaves it
 matchMedia('(max-width:940px)').addEventListener?.('change',()=>{m.open=false});m.addEventListener('focusout',e=>{if(e.relatedTarget&&!m.contains(e.relatedTarget))m.open=false});

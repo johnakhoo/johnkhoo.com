@@ -283,9 +283,12 @@ html:where(.n940).mo{overflow:hidden}
 .qk{grid-template-columns:minmax(0,1fr)}
 .toc .tg,.nx a,.qk a{padding:6px min(16px,4vw)}
 .pn a{padding:10px min(16px,4vw) 12px}
-.bk{left:auto;right:12px;transform:none}
+.bk{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:0 0 0 1px var(--bg);padding:0 var(--s) min(env(safe-area-inset-bottom),3vh)}
+.bk button:first-child{flex:1;text-align:start}
+:root:has(.bk:not([hidden])) body{padding-bottom:calc(var(--u)*2.4)}
 .bk .bl{display:none}
-.bk .bs{display:inline}}
+.bk .bs{display:inline}
+.site .mp{max-height:calc(100vh - var(--bar,55px));max-height:calc(100dvh - var(--bar,55px))}}
 @media screen{:where(.n300) .site .r1{flex-wrap:wrap;padding-block:min(5px,1.4vmin)}
 :where(.n300) .site a,:where(.n300) .site summary{white-space:normal}
 :where(.n300) .toc .tg{padding-inline:min(14px,3vw);gap:min(12px,3vw)}
@@ -296,21 +299,30 @@ html:where(.n940).mo{overflow:hidden}
 :where(.n300) .qk{grid-template-columns:minmax(0,1fr)}
 :where(.n300) .toc .tg,:where(.n300) .nx a,:where(.n300) .qk a{padding:6px min(16px,4vw)}
 :where(.n300) .pn a{padding:10px min(16px,4vw) 12px}
-:where(.n300) .bk{left:auto;right:12px;transform:none}
+:where(.n300) .bk{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:0 0 0 1px var(--bg);padding:0 var(--s) min(env(safe-area-inset-bottom),3vh)}
+:where(.n300) .bk button:first-child{flex:1;text-align:start}
+:where(.n300):root:has(.bk:not([hidden])) body{padding-bottom:calc(var(--u)*2.4)}
 :where(.n300) .bk .bl{display:none}
-:where(.n300) .bk .bs{display:inline}}
+:where(.n300) .bk .bs{display:inline}
+:where(.n300) .site .mp{max-height:calc(100vh - var(--bar,55px));max-height:calc(100dvh - var(--bar,55px))}}
 @media(max-height:300px){html:not(.js) .site{position:relative}
 .mo .site .ls{display:none}
 [data-l=both] .site :is(.r1>a,summary) .e{display:none}
-.bk{left:auto;right:12px;bottom:max(8px,env(safe-area-inset-bottom));transform:none}
+.bk{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:0 0 0 1px var(--bg);padding:0 var(--s) min(env(safe-area-inset-bottom),3vh)}
+.bk button:first-child{flex:1;text-align:start}
+:root:has(.bk:not([hidden])) body{padding-bottom:calc(var(--u)*2.4)}
 .bk .bl{display:none}
-.bk .bs{display:inline}}
+.bk .bs{display:inline}
+.site .mp{max-height:calc(100vh - var(--bar,55px));max-height:calc(100dvh - var(--bar,55px))}}
 @media screen{html:where(.h300):not(.js) .site{position:relative}
 :where(.h300) .mo .site .ls{display:none}
 :where(.h300)[data-l=both] .site :is(.r1>a,summary) .e{display:none}
-:where(.h300) .bk{left:auto;right:12px;bottom:max(8px,env(safe-area-inset-bottom));transform:none}
+:where(.h300) .bk{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:0 0 0 1px var(--bg);padding:0 var(--s) min(env(safe-area-inset-bottom),3vh)}
+:where(.h300) .bk button:first-child{flex:1;text-align:start}
+:where(.h300):root:has(.bk:not([hidden])) body{padding-bottom:calc(var(--u)*2.4)}
 :where(.h300) .bk .bl{display:none}
-:where(.h300) .bk .bs{display:inline}}
+:where(.h300) .bk .bs{display:inline}
+:where(.h300) .site .mp{max-height:calc(100vh - var(--bar,55px));max-height:calc(100dvh - var(--bar,55px))}}
 .hd .site{transition:transform .2s}
 .hd.dn .site{transform:translateY(-102%)}
 @media(prefers-reduced-motion:reduce){.hd .site{transition:none}}
@@ -351,11 +363,13 @@ p.z{line-height:1.65}}
 @media screen{:where(.h300) body{line-height:1.5}
 :where(.h300) p.z{line-height:1.65}}</style></head><body id="top"><p class="fz" aria-hidden="true">The quick brown fox jumps over the lazy dog</p><script>{const H=document.documentElement,p=document.querySelector('.fz'),c=document.createElement('canvas').getContext('2d');c.font='16px Arial,Roboto,sans-serif';
 const m=c.measureText(p.textContent).width,big=()=>p.getBoundingClientRect().width/m;let k=1;
+// some browsers enlarge only passages that fill several lines, not a line such as the one above: so a word of a real passage is measured as well, at 16px
+const long=()=>{for(const e of document.querySelectorAll('p,li')){const n=[...e.childNodes].find(x=>x.nodeType==3&&x.data.trim().length>40);if(!n||e==p||!e.offsetParent)continue;const w=n.data.match(/[p{sc=Han}]{3}|[A-Za-z]{3,9}(?=[ ,.])/u);if(!w)continue;const r=new Range,s=getComputedStyle(e);r.setStart(n,w.index);r.setEnd(n,w.index+w[0].length);c.font=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;e.style.fontSize='16px';const q=r.getClientRects(),x=q.length==1?q[0].width/c.measureText(w[0]).width:0;e.style.fontSize='';if(x)return x}return 1};
 // self.wide: the width of the screen in letters of the usual size, for the parts of the page that ask how wide it is
 self.wide=()=>H.clientWidth/k;const put=(n,x)=>H.style.setProperty(n,x),set=()=>{/* 100vh is the screen without the browser's own bars, so the text keeps its size when they slide away */const W=H.clientWidth,T=p.offsetHeight||H.clientHeight;put('--w',W/100+'px');put('--v',Math.min(W,T)/100+'px');
 // letters that are meant to be 16px show the browser's own enlargement; then the size that the text really has
-p.style.fontSize='16px';const f=big();p.style.fontSize='';put('--f',f>1.06?f.toFixed(3):1);k=big();if(k<1.12)k=1;const w=W/k,h=T/k;for(const x of [940,680,640,480,350,300,200])H.classList.toggle('n'+x,k>1&&w<=x);for(const x of [300])H.classList.toggle('h'+x,k>1&&h<=x)};
-set();addEventListener('resize',set);addEventListener('pageshow',set);document.addEventListener('visibilitychange',()=>document.hidden||set());if(self.ResizeObserver){/* Safari on an iPhone zooms the page without a resize event */const now=()=>[H.clientWidth,p.offsetWidth,p.offsetHeight].join();let was=now();const o=new ResizeObserver(()=>{if(now()!=was){set();was=now()}});o.observe(p);o.observe(H)}}</script>
+p.style.fontSize='16px';let f=big(),g=1;p.style.fontSize='';if(f<1.06){g=long();f=g=g>1.12?g:1}put('--f',f>1.06?f.toFixed(3):1);k=big()*g;if(k<1.12)k=1;const w=W/k,h=T/k;for(const x of [940,680,640,480,350,300,200])H.classList.toggle('n'+x,k>1&&w<=x);for(const x of [300])H.classList.toggle('h'+x,k>1&&h<=x)};
+set();for(const x of ['resize','pageshow','DOMContentLoaded'])addEventListener(x,set);document.addEventListener('visibilitychange',()=>document.hidden||set());if(self.ResizeObserver){/* Safari on an iPhone zooms the page without a resize event */const now=()=>[H.clientWidth,p.offsetWidth,p.offsetHeight].join();let was=now();const o=new ResizeObserver(()=>{if(now()!=was){set();was=now()}});o.observe(p);o.observe(H)}}</script>
 <nav class="site" aria-label="Site"><div class="r1"><a class="hm" href="/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 9.6 10 3l7.5 6.6M4.8 8.2V17h3.9v-4.6h2.6V17h3.9V8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg><span><span class="z" lang="zh-Hant">首頁</span><span class="e" lang="en">Home</span></span></a><div class="pgs"><a href="/mcdermott-ryan/"><span><span class="z" lang="zh-Hant">McDermott家族史</span><span class="e" lang="en">The McDermotts</span></span></a><a href="/khoo/" aria-current="page"><span><span class="z" lang="zh-Hant">顧嘉玉傳記</span><span class="e" lang="en">Khoo Kia-Yu</span></span></a><a href="/khoo/family-tree/"><span><span class="z" lang="zh-Hant">顧家家族樹</span><span class="e" lang="en">Khoo family tree</span></span></a></div><details class="mn"><summary><span class="op"><svg viewBox="0 0 18 14" width="16" height="13" aria-hidden="true"><path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span><span class="z" lang="zh-Hant">選單</span><span class="e" lang="en">Menu</span></span></span><span class="cl"><svg viewBox="0 0 14 14" width="16" height="13" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span><span class="z" lang="zh-Hant">關閉</span><span class="e" lang="en">Close</span></span></span></summary><div class="mp"><div><p><span class="z" lang="zh-Hant">網頁</span><span class="e" lang="en">Pages</span></p><div class="cp"><a href="/mcdermott-ryan/"><span><span class="z" lang="zh-Hant">McDermott家族史</span><span class="e" lang="en">The McDermotts</span></span></a><a href="/khoo/" aria-current="page"><span><span class="z" lang="zh-Hant">顧嘉玉傳記</span><span class="e" lang="en">Khoo Kia-Yu</span></span></a><a href="/khoo/family-tree/"><span><span class="z" lang="zh-Hant">顧家家族樹</span><span class="e" lang="en">Khoo family tree</span></span></a></div><p><span class="z" lang="zh-Hant">本頁內容</span><span class="e" lang="en">On this page</span></p><div class="cp sc"><a href="#book"><span><span class="z" lang="zh-Hant">全書PDF</span><span class="e" lang="en">Full book (PDF)</span></span></a><a href="#anc"><span><span class="z" lang="zh-Hant">傳記</span><span class="e" lang="en">His life</span></span></a><a href="#sources"><span><span class="z" lang="zh-Hant">資料出處</span><span class="e" lang="en">Sources</span></span></a></div></div><div class="cs"><p><span class="z" lang="zh-Hant">章節</span><span class="e" lang="en">Chapters</span></p><a href="#anc"><span class=z lang=zh-Hant>一、姚社顧家的祖先</span><span class=e lang=en>1. The Khoos of Yaoshe</span></a><a href="#par"><span class=z lang=zh-Hant>二、父母、伯父和兄弟姐妹</span><span class=e lang=en>2. His parents, uncles, brothers and sisters</span></a><a href="#xu"><span class=z lang=zh-Hant>三、外家徐氏</span><span class=e lang=en>3. His mother’s family, the Xus</span></a><a href="#child"><span class=z lang=zh-Hant>四、香山的童年（1916至1929年）</span><span class=e lang=en>4. A childhood in Xiangshan, 1916–1929</span></a><a href="#sh"><span class=z lang=zh-Hant>五、上海學徒和業餘學生（1929至1936年）</span><span class=e lang=en>5. Apprentice and spare-time student in Shanghai, 1929–1936</span></a><a href="#gz"><span class=z lang=zh-Hant>六、廣州，和逆着逃難人潮回家的路（1936至1938年）</span><span class=e lang=en>6. Guangzhou, and the road home against the tide, 1936–1938</span></a><a href="#bottle"><span class=z lang=zh-Hant>七、熱水瓶、結婚和香港（1938至1941年）</span><span class=e lang=en>7. Thermos bottles, a wedding and Hong Kong, 1938–1941</span></a><a href="#hy"><span class=z lang=zh-Hant>八、翻山越嶺到衡陽（1941至1944年）</span><span class=e lang=en>8. Over the mountains to Hengyang, 1941–1944</span></a><a href="#cq"><span class=z lang=zh-Hant>九、逃難和重慶（1944至1946年）</span><span class=e lang=en>9. Flight, and Chongqing, 1944–1946</span></a><a href="#hk"><span class=z lang=zh-Hant>十、回到香港，和周毓浩的一場鬥爭（1946至1949年）</span><span class=e lang=en>10. Back to Hong Kong, and the struggle with Zhou Yuhao, 1946–1949</span></a><a href="#years"><span class=z lang=zh-Hant>十一、金錢牌的黃金年代（1949至1968年）</span><span class=e lang=en>11. The great years of Gold Coin, 1949–1968</span></a><a href="#africa"><span class=z lang=zh-Hant>十二、尼日利亞和印尼（1968至1977年）</span><span class=e lang=en>12. Nigeria and Indonesia, 1968–1977</span></a><a href="#last"><span class=z lang=zh-Hant>十三、晚年和遺言（1977年以後）</span><span class=e lang=en>13. Last years and parting words, from 1977</span></a><a href="#after"><span class=z lang=zh-Hant>十四、後來</span><span class=e lang=en>14. What became of it all</span></a><a href="#open"><span class=z lang=zh-Hant>十五、還不知道的事</span><span class=e lang=en>15. What is still not known</span></a></div></div></details><div class="ls" role="group" aria-label="Language"><button type="button" data-set="zh">中文</button><button type="button" data-set="en" aria-label="English"><span class="lg">English</span><span class="sm">EN</span></button><button type="button" data-set="both" aria-label="中文 and English"><span class="lg">中 / En</span><span class="sm">中+EN</span></button></div></div><div class="r2"><a href="#book"><span><span class="z" lang="zh-Hant">全書PDF</span><span class="e" lang="en">Full book (PDF)</span></span></a><a href="#anc"><span><span class="z" lang="zh-Hant">傳記</span><span class="e" lang="en">His life</span></span></a><a href="#sources"><span><span class="z" lang="zh-Hant">資料出處</span><span class="e" lang="en">Sources</span></span></a></div></nav>
 <header><div class="in"><div class="hero"><div>
 <h1><span class="z" lang="zh-Hant">顧嘉玉：生平和家世</span><span class="e" lang="en">Khoo Kia-Yu: his life and family</span></h1>
@@ -383,7 +397,7 @@ addEventListener('pageshow',e=>{try{const s=localStorage.kooLang;if(e.persisted&
 const S=D.querySelector('.site'),R=D.documentElement;R.classList.add('js');let hb=0,sy=scrollY;
 // how high the bar is now; on a low screen it leaves while the reader goes on, and comes back when the reader goes back
 const bar=()=>{hb=S.offsetHeight;R.style.setProperty('--bar',hb+'px');R.classList.toggle('hd',hb>R.clientHeight*.17)};bar();addEventListener('resize',bar);if(self.ResizeObserver)new ResizeObserver(bar).observe(S);
-addEventListener('scroll',()=>{const y=scrollY,d=y-sy;if(Math.abs(d)<6)return;sy=y;R.classList.toggle('dn',d>0&&y>hb&&!m.open)},{passive:true});S.addEventListener('focusin',()=>R.classList.remove('dn'));
+addEventListener('scroll',()=>{const y=scrollY,d=y-sy;if(y<=hb){sy=y;R.classList.remove('dn');return}if(d<6&&d>-24||y+innerHeight>R.scrollHeight-2)return;sy=y;R.classList.toggle('dn',d>0&&!m.open)},{passive:true});S.addEventListener('focusin',()=>R.classList.remove('dn'));
 m.addEventListener('toggle',()=>{R.classList.toggle('mo',m.open);if(m.open)R.classList.remove('dn')});
 // the menu closes when the window grows past it, and when the keyboard leaves it
 matchMedia('(max-width:940px)').addEventListener?.('change',()=>{m.open=false});m.addEventListener('focusout',e=>{if(e.relatedTarget&&!m.contains(e.relatedTarget))m.open=false});
