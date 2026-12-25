@@ -2,16 +2,24 @@
 @supports (font:-apple-system-body) and (-webkit-touch-callout:none){@media screen{html{font:-apple-system-body;-webkit-text-size-adjust:100%;--r:.9412rem}}}
 .fz{position:fixed;top:0;left:0;margin:0;padding:0;font:400 var(--u)/1 Arial,Roboto,sans-serif;letter-spacing:0;word-spacing:0;width:max-content;height:100vh;white-space:nowrap;visibility:hidden;pointer-events:none}
 body{overflow-wrap:break-word}
-body{font:calc(var(--u)*1.125)/1.6 Georgia,serif;background:#fbfaf6;color:#1f1c17;margin:12vh auto;max-width:36em;padding:0 max(20px,var(--s))}
+html{-webkit-hyphens:none;hyphens:none}
+body{font:min(var(--u)*1.125,var(--v)*13.5/var(--f))/1.6 Georgia,serif;background:#fbfaf6;color:#1f1c17;margin:12vh auto;max-width:36em;padding:0 max(min(20px,5vw),var(--s))}
+h1{font-size:max(var(--u)*1.06,min(var(--u)*1.75,var(--v)*13/var(--f)));line-height:1.25}
 a{color:#0b6246}
-@media(max-width:300px){sup a{display:inline-block;margin-block:-.95em}
+@media(max-width:300px){body{-webkit-hyphens:manual;hyphens:manual}
+:where(ul,ol){padding-left:0;list-style-position:inside}
+.pg{display:inline-block}
+sup a{display:inline-block;margin-block:-.95em}
 :is(h1,h2,h3,h4,td,th,a,button,summary,label,figcaption){overflow-wrap:anywhere}
 h1,h2,h3{text-wrap:wrap}}
-@media screen{:where(.n300) sup a{display:inline-block;margin-block:-.95em}
+@media screen{:where(.n300) body{-webkit-hyphens:manual;hyphens:manual}
+:where(.n300) :where(ul,ol){padding-left:0;list-style-position:inside}
+:where(.n300) .pg{display:inline-block}
+:where(.n300) sup a{display:inline-block;margin-block:-.95em}
 :where(.n300) :is(h1,h2,h3,h4,td,th,a,button,summary,label,figcaption){overflow-wrap:anywhere}
 :where(.n300) h1,:where(.n300) h2,:where(.n300) h3{text-wrap:wrap}}
-@media(max-width:200px){p,li,td,figcaption{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 6 5;-webkit-hyphenate-limit-before:6;-webkit-hyphenate-limit-after:5}}
-@media screen{:where(.n200) p,:where(.n200) li,:where(.n200) td,:where(.n200) figcaption{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 6 5;-webkit-hyphenate-limit-before:6;-webkit-hyphenate-limit-after:5}}</style></head><body><p class="fz" aria-hidden="true">The quick brown fox jumps over the lazy dog</p><script>{const H=document.documentElement,p=document.querySelector('.fz'),c=document.createElement('canvas').getContext('2d');c.font='16px Arial,Roboto,sans-serif';
+@media(max-width:200px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 6 5;-webkit-hyphenate-limit-before:6;-webkit-hyphenate-limit-after:5}}
+@media screen{:where(.n200) body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 6 5;-webkit-hyphenate-limit-before:6;-webkit-hyphenate-limit-after:5}}</style></head><body><p class="fz" aria-hidden="true">The quick brown fox jumps over the lazy dog</p><script>{const H=document.documentElement,p=document.querySelector('.fz'),c=document.createElement('canvas').getContext('2d');c.font='16px Arial,Roboto,sans-serif';
 const m=c.measureText(p.textContent).width,big=()=>p.getBoundingClientRect().width/m;let k=1;
 // some browsers enlarge only passages that fill several lines, not a line such as the one above: so a word of a real passage is measured as well, at 16px
 const long=()=>{for(const e of document.querySelectorAll('p,li')){const n=[...e.childNodes].find(x=>x.nodeType==3&&x.data.trim().length>40);if(!n||e==p||!e.offsetParent)continue;const w=n.data.match(/[p{sc=Han}]{3}|[A-Za-z]{3,9}(?=[ ,.])/u);if(!w)continue;const r=new Range,s=getComputedStyle(e);r.setStart(n,w.index);r.setEnd(n,w.index+w[0].length);c.font=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;e.style.fontSize='16px';const q=r.getClientRects(),x=q.length==1?q[0].width/c.measureText(w[0]).width:0;e.style.fontSize='';if(x)return x}return 1};
